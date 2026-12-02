@@ -700,7 +700,7 @@ export default {
       if (url.pathname === "/api/generate" && request.method === "POST") {
         const user = await currentUser(request, env);
         if (!user) return json({ error: "Na generovanie sa najskôr prihlás do svojho zákazníckeho účtu." }, 401, origin);
-        if (!byteplusReady(env)) return json({ error: "Seedance API zatiaľ nie je aktivované. Platené generovanie zostáva vypnuté." }, 503, origin);
+        if (!byteplusReady(env)) return json({ error: !byteplusConfigured(env) ? "Seedance používa BytePlus ModelArk, nie Runway. Chýba serverový BYTEPLUS_MODELARK_API_KEY. RUNWAY_API_KEY túto integráciu neaktivuje. Generovanie nebolo odoslané a žiadne kredity sa nespotrebovali." : "Seedance je nakonfigurovaný, ale platené generovanie zostáva bezpečne vypnuté. Aktivuje sa až po výslovnom nastavení BYTEPLUS_MODELARK_ENABLED=true a potvrdení dostupného kreditu. Generovanie nebolo odoslané." }, 503, origin);
         const contentLength = Number(request.headers.get("Content-Length") || 0);
         if (contentLength > 22 * 1024 * 1024) return json({ error: "Súhrnná veľkosť fotografií je príliš veľká. Použi menšie obrázky." }, 413, origin);
         const body = await readJson(request, 22 * 1024 * 1024);
