@@ -17,7 +17,7 @@ const statusRoute = worker.slice(worker.indexOf('const generationStatusMatch'), 
 const downloadRoute = worker.slice(worker.indexOf('const generationDownloadMatch'));
 assert.ok(statusRoute.includes('if (!byteplusConfigured(env))'), "Existing task status checks must remain available when new paid generation is disabled.");
 assert.ok(downloadRoute.includes('if (!byteplusConfigured(env))'), "Existing task downloads must remain available when new paid generation is disabled.");
-assert.ok(worker.includes('if (!byteplusReady(env)) return json({ error: "Seedance API zatiaľ nie je aktivované. Platené generovanie zostáva vypnuté."'), "New paid generation must still require explicit enablement.");
+assert.ok(worker.includes('if (!byteplusReady(env)) return json({ error:') && worker.includes("RUNWAY_API_KEY túto integráciu neaktivuje") && worker.includes("žiadne kredity sa nespotrebovali"), "New paid generation must remain explicitly gated and explain that a Runway key does not enable BytePlus Seedance.");
 assert.match(worker, /modelIntegrationReady: byteplusReady\(env\)/);
 assert.match(worker, /provider: "byteplus_modelark"/);
 
